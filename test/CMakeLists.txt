@@ -18,6 +18,7 @@ target_link_libraries(unit_tests
         GTest::gtest_main
 )
 
+
 # Integracja z systemem testowym CMake (pozwala uruchamiać przez `ctest`)
 include(GoogleTest)
 gtest_discover_tests(unit_tests)
