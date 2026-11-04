@@ -1,0 +1,35 @@
+name: Release Pipeline
+
+on:
+  push:
+    tags:
+      - 'v[0-9]+.[0-9]+.[0-9]+' # Dopasowuje tagi typu v0.1.0, v1.0.0 itp.
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: write # Wymagane do tworzenia GitHub Releases i wgrywania paczek
+
+    steps:
+      - name: Pobierz kod
+        uses: actions/checkout@v4
+
+      - name: Konfiguracja CMake
+        run: cmake -B build -DCMAKE_BUILD_TYPE=Release
+
+      - name: Kompilacja
+        run: cmake --build build --config Release
+
+      - name: Pakowanie programu
+        run: |
+          # Tworzenie archiwum ZIP zawierającego plik wykonywalny
+          cd build
+          tar -czvf SimQL-${{ github.ref_name }}.tar.gz SimQL # Zmień 'SimQL' na nazwę swojego pliku wykonywalnego
+
+      - name: Utworzenie wydania i publikacja paczki
+        uses: softprops/action-gh-release@v2
+        with:
+          files: build/SimQL-${{ github.ref_name }}.tar.gz
+          generate_release_notes: true
