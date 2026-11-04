@@ -2,5 +2,5 @@
 
 TEST(Test, test) {
 
-    EXPECT_EQ(2 + 2, 4);
+    EXPECT_EQ(2 + 1, 4);
 }
