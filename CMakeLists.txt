@@ -4,9 +4,6 @@ project(SimQL)
 set(CMAKE_CXX_STANDARD 20)
 add_compile_options(-Wall -Wextra -Werror -Wpedantic -pedantic-errors)
 
-add_subdirectory(google_test)
 
-add_executable(SimQL main.cpp
-
-)
+add_executable(SimQL main.cpp)
 
