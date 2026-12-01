@@ -1,6 +1,7 @@
 #include <gtest/gtest.h>
 
-TEST(Test, test) {
+TEST(Test, AlwaysPass) {
+
 
     EXPECT_EQ(2 + 2, 4);
 }

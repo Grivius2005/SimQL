@@ -7,7 +7,7 @@ FetchContent_Declare(
 set(gtest_force_shared_crt ON CACHE BOOL "" FORCE)
 FetchContent_MakeAvailable(googletest)
 
-# Twój plik wykonywalny z testami
+
 add_executable(unit_tests
         test.cpp
 )
