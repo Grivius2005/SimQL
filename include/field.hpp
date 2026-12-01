@@ -1,6 +1,10 @@
 #ifndef SIMQL_FIELD_HPP
 #define SIMQL_FIELD_HPP
 
+#include <variant>
+#include <utility>
+#include <string>
+
 class Field
 {
     public:
