@@ -34,8 +34,4 @@ class Field
 
 };
 
-
-
-
-
 #endif //SIMQL_FIELD_HPP
