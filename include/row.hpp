@@ -14,6 +14,7 @@ class Row
     public:
         Row() = default;
         Row(const std::vector<DataType>& _types, const std::vector<Field>& _fields) : _types(_types), _fields(_fields) {};
+
         const std::vector<Field>& getRow() const
         {
             return _fields;
@@ -43,7 +44,7 @@ class Row
             }
         }
 
-        void AddColumn(DataType type)
+        void addColumn(DataType type)
         {
             _types.push_back(type);
             if(type == DataType::Integer)
@@ -68,7 +69,7 @@ class Row
             }
         }
 
-        void DeleteColumn(const int index)
+        void deleteColumn(const int index)
         {
             _types.erase(_types.begin() + index);
             _fields.erase(_fields.begin() + index);
