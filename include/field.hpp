@@ -1,24 +1,31 @@
 #ifndef SIMQL_FIELD_HPP
 #define SIMQL_FIELD_HPP
 
-template<typename T>
 class Field
 {
-    public:
-        Field() = default;
-        explicit Field(T data) : _data(data) {}
-        void setData(T data)
-        {
-            _data = data;
-        }
-        T getData() const
-        {
-            return _data;
-        }
+    using Data = std::variant<std::monostate, int, double, std::string, bool>;
+
+    Field() = default;
+    explicit Field(Data data) : _data(std::move(data)) {}
+
+    template <typename T>
+    const T& getData() const
+    {
+        return std::get<T>(_data);
+    }
+
+    template <typename T>
+    void setData(T&& data)
+    {
+        _data = std::forward<T>(data);
+    }
 
     private:
-        T _data;
+        Data _data;
+
 };
+
+
 
 
 
