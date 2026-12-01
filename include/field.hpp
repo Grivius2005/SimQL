@@ -3,22 +3,24 @@
 
 class Field
 {
-    using Data = std::variant<std::monostate, int, double, std::string, bool>;
+    public:
+        using Data = std::variant<std::monostate, int, double, std::string, bool>;
+        Field() = default;
+        explicit Field(Data data) : _data(std::move(data)) {}
 
-    Field() = default;
-    explicit Field(Data data) : _data(std::move(data)) {}
+        template <typename T>
+        const T& getData() const
+        {
+            return std::get<T>(_data);
+        }
 
-    template <typename T>
-    const T& getData() const
-    {
-        return std::get<T>(_data);
-    }
+        template <typename T>
+        void setData(T&& data)
+        {
+            _data = std::forward<T>(data);
+        }
 
-    template <typename T>
-    void setData(T&& data)
-    {
-        _data = std::forward<T>(data);
-    }
+        ~Field() = default;
 
     private:
         Data _data;
