@@ -10,6 +10,7 @@ FetchContent_MakeAvailable(googletest)
 
 add_executable(unit_tests
         test.cpp
+        ../src/row.cpp
         field_test.cpp
         row_test.cpp
 )
