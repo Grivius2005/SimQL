@@ -6,7 +6,9 @@ class Field
     public:
         using Data = std::variant<std::monostate, int, double, std::string, bool>;
         Field() = default;
-        explicit Field(Data data) : _data(std::move(data)) {}
+        
+        template <typename T>
+        explicit Field(T&& data) : _data(std::forward<T>(data)) {}
 
         template <typename T>
         const T& getData() const
