@@ -6,21 +6,21 @@
 
 void Row::updateData(const int index, const std::string& field_data)
 {
-    if(_types[index] == DataType::Integer)
+    if(types_[index] == DataType::Integer)
     {
-        _fields[index].setData(std::stoi(field_data));
+        fields_[index].setData(std::stoi(field_data));
     }
-    else if(_types[index] == DataType::String)
+    else if(types_[index] == DataType::String)
     {
-        _fields[index].setData(field_data);
+        fields_[index].setData(field_data);
     }
-    else if(_types[index] == DataType::Boolean)
+    else if(types_[index] == DataType::Boolean)
     {
-        _fields[index].setData(field_data == "true");
+        fields_[index].setData(field_data == "true");
     }
-    else if(_types[index] == DataType::Double)
+    else if(types_[index] == DataType::Double)
     {
-        _fields[index].setData(std::stod(field_data));
+        fields_[index].setData(std::stod(field_data));
     }
     else
     {
@@ -30,22 +30,22 @@ void Row::updateData(const int index, const std::string& field_data)
 
 void Row::addColumn(const DataType& type)
 {
-    _types.push_back(type);
+    types_.push_back(type);
     if(type == DataType::Integer)
     {
-        _fields.emplace_back(0);
+        fields_.emplace_back(0);
     }
     else if(type == DataType::String)
     {
-        _fields.emplace_back("");
+        fields_.emplace_back("");
     }
     else if(type == DataType::Boolean)
     {
-        _fields.emplace_back(false);
+        fields_.emplace_back(false);
     }
     else if(type == DataType::Double)
     {
-        _fields.emplace_back(0.0);
+        fields_.emplace_back(0.0);
     }
     else
     {
@@ -55,7 +55,7 @@ void Row::addColumn(const DataType& type)
 
 void Row::deleteColumn(const int index)
 {
-    _types.erase(_types.begin() + index);
-    _fields.erase(_fields.begin() + index);
+    types_.erase(types_.begin() + index);
+    fields_.erase(fields_.begin() + index);
 }
 

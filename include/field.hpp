@@ -12,37 +12,37 @@ class Field
         Field() = default;
 
         template <typename T>
-        explicit Field(const T& data) : _data(data) {}
+        explicit Field(const T& data) : data_(data) {}
 
         template <typename T>
-        explicit Field(T&& data) : _data(std::forward<T>(data)) {}
+        explicit Field(T&& data) : data_(std::forward<T>(data)) {}
 
         template <typename T>
         const T& getData() const
         {
-            return std::get<T>(_data);
+            return std::get<T>(data_);
         }
 
         template <typename T>
         void setData(const T& data)
         {
-            _data = data;
+            data_ = data;
         }
         template <typename T>
         void setData(T&& data)
         {
-            _data = std::forward<T>(data);
+            data_ = std::forward<T>(data);
         }
         template <typename T>
         bool holdsType() const noexcept
         {
-            return std::holds_alternative<T>(_data);
+            return std::holds_alternative<T>(data_);
         }
 
         ~Field() = default;
 
     private:
-        Data _data;
+        Data data_;
 
 };
 

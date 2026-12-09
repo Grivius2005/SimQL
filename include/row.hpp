@@ -12,15 +12,15 @@ class Row
 {
     public:
         Row() = default;
-        Row(const std::vector<DataType>& _types, const std::vector<Field>& _fields) : _types(_types), _fields(_fields) {};
-        const std::vector<Field>& getRow() const { return _fields;}
+        Row(const std::vector<DataType>& types_, const std::vector<Field>& fields_) : types_(types_), fields_(fields_) {};
+        const std::vector<Field>& getRow() const { return fields_;}
         void updateData(int index, const std::string& field_data);
         void addColumn(const DataType& type);
         void deleteColumn(int index);
 
     private:
-        std::vector<DataType> _types;
-        std::vector<Field> _fields;
+        std::vector<DataType> types_;
+        std::vector<Field> fields_;
 };
 
 
