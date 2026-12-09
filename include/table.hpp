@@ -15,15 +15,16 @@ class Table
 {
     public:
         explicit Table(const std::vector<std::string>& headers) : headers_(headers) {};
-        std::vector<Row> getRows(const std::vector<std::string>& tokens);
-        void addRows(const std::vector<std::string>& tokens);
-        void updateRows(const std::vector<std::string>& tokens);
-        void deleteRows(const std::vector<std::string>& tokens);
-        void addColumn(std::string header, DataType type);
-        void deleteColumn(std::string header);
+        std::vector<Row> getRows(const std::vector<std::string>& wheres = {});
+        void addRows(const std::vector<std::string>& headers, const std::vector<std::string>& values);
+        void updateRows(const std::vector<std::string>& columns, const std::vector<std::string>& values, const std::vector<std::string>& wheres);
+        void deleteRows(const std::vector<std::string>& wheres = {});
+        void addColumn(const std::string& header, DataType type);
+        void deleteColumn(const std::string& header);
 
     private:
         std::vector<std::string> headers_;
+        std::vector<DataType> types_;
         std::vector<Row> rows_;
 };
 

@@ -1,0 +1,67 @@
+#include "table.hpp"
+
+#include <algorithm>
+
+#include "row.hpp"
+
+#include<stdexcept>
+
+
+
+std::vector<Row> Table::getRows(const std::vector<std::string>& wheres)
+{
+    if(wheres.empty())
+    {
+        return rows_;
+    }
+    throw std::logic_error("WHERE caluse not yet implemented");
+}
+
+void Table::addRows(const std::vector<std::string>& headers, const std::vector<std::string>& values)
+{
+    if(headers.empty() || values.empty())
+    {
+        throw std::invalid_argument("No values provided");
+    }
+
+}
+
+void Table::updateRows(const std::vector<std::string>& columns, const std::vector<std::string>& values, const std::vector<std::string>& wheres)
+{
+    throw std::logic_error("Not yet implemented");
+}
+
+void Table::deleteRows(const std::vector<std::string>& wheres)
+{
+    if(wheres.empty())
+    {
+        rows_.clear();
+    }
+    throw std::logic_error("WHERE caluse not yet implemented");
+}
+
+void Table::addColumn(const std::string& header, DataType type)
+{
+    headers_.push_back(header);
+    types_.push_back(type);
+    for(Row& row : rows_)
+    {
+        row.addColumn(type);
+    }
+}
+
+void Table::deleteColumn(const std::string& header)
+{
+    const auto it = std::ranges::find(headers_, header);
+    if(it == headers_.end())
+    {
+        throw std::invalid_argument("Header not found");
+    }
+    const int index = static_cast<int>(it - headers_.begin());
+    headers_.erase(it);
+    types_.erase(types_.begin() + index);
+    for(Row& row : rows_)
+    {
+        row.deleteColumn(index);
+    }
+}
