@@ -14,8 +14,6 @@ class Field
         template <typename T>
         explicit Field(const T& data) : data_(data) {}
 
-        template <typename T>
-        explicit Field(T&& data) : data_(std::forward<T>(data)) {}
 
         template <typename T>
         const T& getData() const
@@ -28,11 +26,7 @@ class Field
         {
             data_ = data;
         }
-        template <typename T>
-        void setData(T&& data)
-        {
-            data_ = std::forward<T>(data);
-        }
+
         template <typename T>
         bool holdsType() const noexcept
         {
