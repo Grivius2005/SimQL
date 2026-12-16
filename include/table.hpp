@@ -4,6 +4,7 @@
 
 #ifndef SIMQL_TABLE_HPP
 #define SIMQL_TABLE_HPP
+#include <map>
 #include <vector>
 #include <string>
 
@@ -14,11 +15,12 @@
 class Table
 {
     public:
-        explicit Table(const std::vector<std::string>& headers) : headers_(headers) {};
+        explicit Table(const std::vector<std::string>& headers, const std::vector<DataType>& types) : headers_(headers), types_(types) {};
         std::vector<Row> getRows(const std::vector<std::string>& wheres = {});
         void addRows(const std::vector<std::string>& headers, const std::vector<std::string>& values);
         void updateRows(const std::vector<std::string>& columns, const std::vector<std::string>& values, const std::vector<std::string>& wheres);
         void deleteRows(const std::vector<std::string>& wheres = {});
+        std::map<std::string, DataType> getColumnsInfo();
         void addColumn(const std::string& header, DataType type);
         void deleteColumn(const std::string& header);
 

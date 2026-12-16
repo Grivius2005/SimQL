@@ -14,6 +14,7 @@ add_executable(unit_tests
         ../src/table.cpp
         field_test.cpp
         row_test.cpp
+        table_test.cpp
 
 )
 

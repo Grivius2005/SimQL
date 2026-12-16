@@ -40,6 +40,16 @@ void Table::deleteRows(const std::vector<std::string>& wheres)
     throw std::logic_error("WHERE caluse not yet implemented");
 }
 
+std::map<std::string, DataType> Table::getColumnsInfo()
+{
+    std::map<std::string, DataType> columns;
+    for(int i = 0; i < headers_.size(); i++)
+    {
+        columns.insert(std::pair(headers_[i], types_[i]));
+    }
+    return columns;
+}
+
 void Table::addColumn(const std::string& header, DataType type)
 {
     headers_.push_back(header);
