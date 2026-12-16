@@ -1,11 +1,11 @@
-#include "table.hpp"
 
 #include <algorithm>
-
+#include <stdexcept>
 #include "row.hpp"
+#include "table.hpp"
 
-#include<stdexcept>
-
+#include <iostream>
+#include <ostream>
 
 
 std::vector<Row> Table::getRows(const std::vector<std::string>& wheres)
@@ -17,12 +17,28 @@ std::vector<Row> Table::getRows(const std::vector<std::string>& wheres)
     throw std::logic_error("WHERE caluse not yet implemented");
 }
 
-void Table::addRows(const std::vector<std::string>& headers, const std::vector<std::string>& values)
+void Table::addRow(const std::vector<std::string>& headers, const std::vector<std::string>& values)
 {
     if(headers.empty() || values.empty())
     {
         throw std::invalid_argument("No values provided");
     }
+    if(headers.size() != values.size())
+    {
+        throw std::invalid_argument("Headers and values do not have the same size");
+    }
+    Row row{types_};
+    for(int i = 0; i < headers.size(); i++)
+    {
+         auto it = std::ranges::find(headers_, headers[i]);
+         if(it == headers_.end())
+         {
+             throw std::invalid_argument("Header not found");
+         }
+         int index = static_cast<int>(it - headers_.begin());
+        row.updateData(index, values[i]);
+    }
+    rows_.push_back(row);
 
 }
 
@@ -40,12 +56,12 @@ void Table::deleteRows(const std::vector<std::string>& wheres)
     throw std::logic_error("WHERE caluse not yet implemented");
 }
 
-std::map<std::string, DataType> Table::getColumnsInfo()
+std::vector<std::pair<std::string, DataType>> Table::getColumnsInfo()
 {
-    std::map<std::string, DataType> columns;
+    std::vector<std::pair<std::string, DataType>> columns;
     for(int i = 0; i < headers_.size(); i++)
     {
-        columns.insert(std::pair(headers_[i], types_[i]));
+        columns.emplace_back(headers_[i], types_[i]);
     }
     return columns;
 }
