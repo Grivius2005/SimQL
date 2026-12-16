@@ -13,7 +13,7 @@ class Row
     public:
         Row() = default;
         Row(const std::vector<DataType>& types, const std::vector<Field>& fields = {});
-        const std::vector<Field>& getRow() const { return fields_;}
+        const std::vector<Field>& getFields() const { return fields_;}
         void updateData(int index, const std::string& field_data);
         void addColumn(const DataType& type);
         void deleteColumn(int index);

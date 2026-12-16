@@ -1,5 +1,7 @@
 #include "row.hpp"
 
+#include <iostream>
+#include <ostream>
 #include <string>
 #include <vector>
 #include <stdexcept>
@@ -9,28 +11,32 @@ Row::Row(const std::vector<DataType>& types, const std::vector<Field>& fields) :
 {
     if(fields_.empty())
     {
-        for(int i = 0; i < types_.size(); i++)
+        for(const auto& type : types_)
         {
-            if(types_[i] == DataType::Integer)
+            switch(type)
             {
-                fields_[i].setData(0);
+                case DataType::Integer:
+                    fields_.emplace_back(0);
+                    break;
+                case DataType::String:
+                    fields_.emplace_back(std::string(""));
+                    break;
+                case DataType::Boolean:
+                    fields_.emplace_back(false);
+                    break;
+                case DataType::Double:
+                    fields_.emplace_back(0.0);
+                    break;
+                default:
+                    throw std::invalid_argument("Invalid type");
             }
-            else if(types_[i] == DataType::String)
-            {
-                fields_[i].setData("field_data");
-            }
-            else if(types_[i] == DataType::Boolean)
-            {
-                fields_[i].setData(false);
-            }
-            else if(types_[i] == DataType::Double)
-            {
-                fields_[i].setData(0.0);
-            }
-            else
-            {
-                throw std::invalid_argument("Invalid type");
-            }
+        }
+    }
+    else
+    {
+        if(types_.size() != fields_.size())
+        {
+            throw std::invalid_argument("Types size does not match fields size");
         }
     }
 }
@@ -38,50 +44,44 @@ Row::Row(const std::vector<DataType>& types, const std::vector<Field>& fields) :
 
 void Row::updateData(const int index, const std::string& field_data)
 {
-    if(types_[index] == DataType::Integer)
+    switch(types_[index])
     {
-        fields_[index].setData(std::stoi(field_data));
-    }
-    else if(types_[index] == DataType::String)
-    {
-        fields_[index].setData(field_data);
-    }
-    else if(types_[index] == DataType::Boolean)
-    {
-        fields_[index].setData(field_data == "true");
-    }
-    else if(types_[index] == DataType::Double)
-    {
-        fields_[index].setData(std::stod(field_data));
-    }
-    else
-    {
-        throw std::invalid_argument("Invalid type");
+        case DataType::Integer:
+            fields_[index].setData(std::stoi(field_data));
+            break;
+        case DataType::String:
+            fields_[index].setData(field_data);
+            break;
+        case DataType::Boolean:
+            fields_[index].setData(field_data == "true");
+            break;
+        case DataType::Double:
+            fields_[index].setData(std::stod(field_data));
+            break;
+        default:
+            throw std::invalid_argument("Invalid type");
     }
 }
 
 void Row::addColumn(const DataType& type)
 {
     types_.push_back(type);
-    if(type == DataType::Integer)
+    switch(type)
     {
-        fields_.emplace_back(0);
-    }
-    else if(type == DataType::String)
-    {
-        fields_.emplace_back("");
-    }
-    else if(type == DataType::Boolean)
-    {
-        fields_.emplace_back(false);
-    }
-    else if(type == DataType::Double)
-    {
-        fields_.emplace_back(0.0);
-    }
-    else
-    {
-        throw std::invalid_argument("Invalid type");
+        case DataType::Integer:
+            fields_.emplace_back(0);
+            break;
+        case DataType::String:
+            fields_.emplace_back(std::string(""));
+            break;
+        case DataType::Boolean:
+            fields_.emplace_back(false);
+            break;
+        case DataType::Double:
+            fields_.emplace_back(0.0);
+            break;
+        default:
+            throw std::invalid_argument("Invalid type");
     }
 }
 
