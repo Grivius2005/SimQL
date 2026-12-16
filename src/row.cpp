@@ -4,6 +4,38 @@
 #include <vector>
 #include <stdexcept>
 
+
+Row::Row(const std::vector<DataType>& types, const std::vector<Field>& fields) : types_(types), fields_(fields)
+{
+    if(fields_.empty())
+    {
+        for(int i = 0; i < types_.size(); i++)
+        {
+            if(types_[i] == DataType::Integer)
+            {
+                fields_[i].setData(0);
+            }
+            else if(types_[i] == DataType::String)
+            {
+                fields_[i].setData("field_data");
+            }
+            else if(types_[i] == DataType::Boolean)
+            {
+                fields_[i].setData(false);
+            }
+            else if(types_[i] == DataType::Double)
+            {
+                fields_[i].setData(0.0);
+            }
+            else
+            {
+                throw std::invalid_argument("Invalid type");
+            }
+        }
+    }
+}
+
+
 void Row::updateData(const int index, const std::string& field_data)
 {
     if(types_[index] == DataType::Integer)
