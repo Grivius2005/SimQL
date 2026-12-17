@@ -1,2 +1,0 @@
-# Wykaz wykorzystania AI
-
