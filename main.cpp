@@ -1,24 +1,9 @@
 #include <iostream>
 
+#include "functions.hpp"
 #include "enums.hpp"
 #include "table.hpp"
 
-std::string parse_type(DataType type)
-{
-    switch(type)
-    {
-        case DataType::Integer:
-            return "int";
-        case DataType::String:
-            return "string";
-        case DataType::Boolean:
-            return "bool";
-        case DataType::Double:
-            return "double";
-        default:
-            return "unknown";
-    }
-}
 
 
 

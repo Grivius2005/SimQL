@@ -1,17 +1,11 @@
-
-
 #ifndef SIMQL_FUNCTIONS_HPP
 #define SIMQL_FUNCTIONS_HPP
 
-#include <algorithm>
+#include "enums.hpp"
 #include <string>
 
-
-std::string toLower(std::string str)
-{
-    std::ranges::transform(str, str.begin(), tolower);
-    return str;
-}
+std::string str_to_lower(std::string str);
+std::string parse_type(DataType type);
 
 
 #endif //SIMQL_FUNCTIONS_HPP
