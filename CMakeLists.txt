@@ -17,6 +17,9 @@ add_executable(SimQL main.cpp
         src/row.cpp
         src/table.cpp
         src/database.cpp
+        include/functions.hpp
+        src/functions.cpp
+        src/functions.cpp
 )
 
 target_include_directories(SimQL PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/include)

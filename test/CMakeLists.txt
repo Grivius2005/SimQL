@@ -16,6 +16,7 @@ add_executable(unit_tests
         field_test.cpp
         row_test.cpp
         table_test.cpp
+        ../src/functions.cpp
 )
 
 # Linkowanie Twojego kodu oraz biblioteki GTest
