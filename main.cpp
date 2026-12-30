@@ -14,7 +14,8 @@ int main()
 
     Database base;
 
-    base.sqlCommand("CREATE TABLE ( ID int, flag bool )");
+    base.sqlCommand("CREATE TABLE test ( ID int, flag bool )");
+    base.sqlCommand("SELECT * FROM test");
 
 
 
