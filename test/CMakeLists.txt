@@ -1,3 +1,5 @@
+# Wygenerowane z pomocą: Gemini - podpięcie bibliotek z googletestami
+
 include(FetchContent)
 FetchContent_Declare(
         googletest
