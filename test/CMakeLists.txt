@@ -12,10 +12,10 @@ add_executable(unit_tests
         test.cpp
         ../src/row.cpp
         ../src/table.cpp
+        ../src/database.cpp
         field_test.cpp
         row_test.cpp
         table_test.cpp
-
 )
 
 # Linkowanie Twojego kodu oraz biblioteki GTest
