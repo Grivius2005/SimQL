@@ -5,6 +5,7 @@
 #include <string>
 
 std::string str_to_lower(std::string str);
+std::string str_strip(std::string str);
 std::string parse_type(const DataType& type);
 
 

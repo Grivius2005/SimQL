@@ -10,6 +10,13 @@ std::string str_to_lower(std::string str)
     return str;
 }
 
+std::string str_strip(std::string str) {
+    std::erase_if(str, [](unsigned char ch) {
+        return std::ispunct(ch) != 0;
+    });
+    return str;
+}
+
 std::string parse_type(const DataType& type)
 {
     switch(type)
