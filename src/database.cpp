@@ -18,9 +18,9 @@ std::string Database::sqlCommand(const std::string& command)
         tokens.push_back(token);
     }
 
-    if(tokens.empty())
+    if(tokens.size() < 3)
     {
-        throw std::invalid_argument("No command found");
+        throw std::invalid_argument("Invalid command");
     }
 
     if(str_to_lower(tokens[0]) == "create" && str_to_lower(tokens[1]) == "table")
@@ -75,7 +75,7 @@ std::string Database::handleCreate(const std::vector<std::string>& tokens)
     }
     tables_[table_name] = Table(headers, types);
 
-    return std::format("Table named {0} was successfully created!", table_name);
+    return std::format("Table named \"{0}\" was successfully created!", table_name);
 }
 
 std::string Database::handleSelect(const std::vector<std::string> &tokens)
@@ -94,12 +94,12 @@ std::string Database::handleSelect(const std::vector<std::string> &tokens)
 
     if(!tables_.contains(table_name))
     {
-        throw std::invalid_argument(std::format("Table {0} does not exist", table_name));
+        throw std::invalid_argument(std::format("Table \"{0}\" does not exist", table_name));
     }
 
     if(tokens[1] == "*")
     {
-        return Database::prepareResult(tables_[table_name].getColumnsInfo(), tables_[table_name].getRows());
+        return prepareResult(tables_[table_name].getColumnsInfo(), tables_[table_name].getRows());
     }
     else
     {
@@ -114,7 +114,7 @@ std::string Database::handleInsert(const std::vector<std::string> &tokens)
     std::string table_name = tokens[2];
     if(!tables_.contains(table_name))
     {
-        throw std::invalid_argument(std::format("Table {0} does not exist", table_name));
+        throw std::invalid_argument(std::format("Table \"{0}\" does not exist", table_name));
     }
 
     if(tokens[3] != "(")

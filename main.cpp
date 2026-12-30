@@ -14,9 +14,27 @@ int main()
 
     Database base;
 
-    std::cout << base.sqlCommand("CREATE TABLE test ( ID int, flag bool )") << std::endl << std::endl;
-    std::cout << base.sqlCommand("INSERT INTO test VALUES ( 1, true )") << std::endl << std::endl;
-    std::cout << base.sqlCommand("SELECT * FROM test") << std::endl << std::endl;;
+    while(true)
+    {
+        std::string command;
+        std::getline(std::cin, command);
+
+        if(str_to_lower(command) == "exit")
+        {
+            break;
+        }
+        std::string result;
+        try
+        {
+            std::cout << base.sqlCommand(command) << std::endl;
+        }
+        catch(std::exception& e)
+        {
+            std::cout << e.what() << std::endl << std::endl;
+        }
+
+    }
+
 
 
     return 0;
