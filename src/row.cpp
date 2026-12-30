@@ -48,11 +48,11 @@ void Row::updateData(const int index, const std::string& field_data)
         case DataType::Integer:
             try
             {
-                fields_[index].setData(std::stod(field_data));
+                fields_[index].setData(std::stoi(field_data));
             }
             catch(...)
             {
-                throw std::invalid_argument(std::format("Value {0} cant be parsed to int", field_data));
+                throw std::invalid_argument(std::format("Value \"{0}\" cant be parsed to int", field_data));
             }
             break;
         case DataType::String:
@@ -68,7 +68,7 @@ void Row::updateData(const int index, const std::string& field_data)
             }
             catch(...)
             {
-                throw std::invalid_argument(std::format("Value {0} cant be parsed to double", field_data));
+                throw std::invalid_argument(std::format("Value \"{0}\" cant be parsed to double", field_data));
             }
             break;
         default:
