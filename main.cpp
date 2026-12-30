@@ -1,5 +1,6 @@
 #include <iostream>
 
+#include "database.hpp"
 #include "functions.hpp"
 #include "enums.hpp"
 #include "table.hpp"
@@ -10,6 +11,14 @@
 
 int main()
 {
+
+    Database base;
+
+    base.sqlCommand("CREATE TABLE ( ID int, flag bool )");
+
+
+
+    /*
     std::cout << "Przykladowa tabela" << std::endl;
 
     Table table{{"id", "name", "isAdult", "Amount"}, {DataType::Integer, DataType::String, DataType::Boolean, DataType::Double}};
@@ -65,7 +74,7 @@ int main()
         std::cout << std::endl;
 
     }
-
+    */
 
 
     return 0;

@@ -2,8 +2,9 @@
 #include "functions.hpp"
 
 #include <sstream>
+#include <iostream>
 
-void Database::sqlCommand(const std::string &command)
+void Database::sqlCommand(const std::string& command)
 {
     std::istringstream iss(command);
     std::vector<std::string> tokens;
@@ -19,7 +20,7 @@ void Database::sqlCommand(const std::string &command)
         throw std::invalid_argument("No command found");
     }
 
-    if(str_to_lower(tokens[0]) == "create")
+    if(str_to_lower(tokens[0]) == "create" && str_to_lower(tokens[1]) == "table")
     {
         handleCreate(tokens);
     }
@@ -29,3 +30,12 @@ void Database::sqlCommand(const std::string &command)
     }
 
 }
+
+void Database::handleCreate(const std::vector<std::string>& tokens)
+{
+    for(const auto& token : tokens)
+    {
+        std::cout << token << std::endl;
+    }
+}
+
