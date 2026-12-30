@@ -6,7 +6,8 @@
 
 std::string str_to_lower(std::string str);
 std::string str_strip(std::string str);
-std::string parse_type(const DataType& type);
+std::string type_to_str(const DataType& type);
+DataType str_to_type(const std::string& type);
 
 
 #endif //SIMQL_FUNCTIONS_HPP

@@ -1,7 +1,9 @@
 #include "functions.hpp"
+#include "enums.hpp"
 #include <algorithm>
+#include <format>
 #include <string>
-#include <enums.hpp>
+#include <stdexcept>
 
 
 std::string str_to_lower(std::string str)
@@ -17,7 +19,7 @@ std::string str_strip(std::string str) {
     return str;
 }
 
-std::string parse_type(const DataType& type)
+std::string type_to_str(const DataType& type)
 {
     switch(type)
     {
@@ -33,3 +35,16 @@ std::string parse_type(const DataType& type)
             return "unknown";
     }
 }
+
+DataType str_to_type(const std::string &type)
+{
+    if(type == "int") return DataType::Integer;
+    else if(type == "string") return DataType::String;
+    else if(type == "bool") return DataType::Boolean;
+    else if(type == "double") return DataType::Double;
+    else
+    {
+        throw std::invalid_argument(std::format("No type found. ({0})", type));
+    }
+}
+
