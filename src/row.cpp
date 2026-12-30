@@ -1,7 +1,6 @@
 #include "row.hpp"
 
-#include <iostream>
-#include <ostream>
+#include <format>
 #include <string>
 #include <vector>
 #include <stdexcept>
@@ -47,16 +46,30 @@ void Row::updateData(const int index, const std::string& field_data)
     switch(types_[index])
     {
         case DataType::Integer:
-            fields_[index].setData(std::stoi(field_data));
+            try
+            {
+                fields_[index].setData(std::stod(field_data));
+            }
+            catch(...)
+            {
+                throw std::invalid_argument(std::format("Value {0} cant be parsed to int", field_data));
+            }
             break;
         case DataType::String:
             fields_[index].setData(field_data);
             break;
         case DataType::Boolean:
-            fields_[index].setData(field_data == "true");
+            fields_[index].setData(field_data == "true" || field_data == "1");
             break;
         case DataType::Double:
-            fields_[index].setData(std::stod(field_data));
+            try
+            {
+                fields_[index].setData(std::stod(field_data));
+            }
+            catch(...)
+            {
+                throw std::invalid_argument(std::format("Value {0} cant be parsed to double", field_data));
+            }
             break;
         default:
             throw std::invalid_argument("Invalid type");
