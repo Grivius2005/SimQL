@@ -15,6 +15,7 @@
 class Table
 {
     public:
+        Table() = default;
         explicit Table(const std::vector<std::string>& headers, const std::vector<DataType>& types) : headers_(headers), types_(types) {};
         std::vector<Row> getRows(const std::vector<std::string>& wheres = {});
         void addRow(const std::vector<std::string>& headers, const std::vector<std::string>& values);
