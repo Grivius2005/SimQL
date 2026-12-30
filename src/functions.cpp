@@ -10,7 +10,7 @@ std::string str_to_lower(std::string str)
     return str;
 }
 
-std::string parse_type(DataType type)
+std::string parse_type(const DataType& type)
 {
     switch(type)
     {
