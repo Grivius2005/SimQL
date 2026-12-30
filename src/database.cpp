@@ -3,7 +3,6 @@
 #include "functions.hpp"
 
 #include <sstream>
-#include <iostream>
 #include <ranges>
 #include <algorithm>
 #include <format>
@@ -34,6 +33,11 @@ std::string Database::sqlCommand(const std::string& command)
         return handleSelect(tokens);
     }
 
+    if(str_to_lower(tokens[0]) == "insert" && str_to_lower(tokens[1]) == "into")
+    {
+        return handleInsert(tokens);
+    }
+
     throw std::invalid_argument("Invalid command (command type not found)");
 
 }
@@ -53,7 +57,8 @@ std::string Database::handleCreate(const std::vector<std::string>& tokens)
     std::vector<DataType> types;
 
     auto end_it = std::prev(it_last.base());
-    for (auto it = std::next(it_first); it != end_it; ) {
+    for(auto it = std::next(it_first); it != end_it; )
+    {
 
         std::string header = str_strip(*it);
         ++it;
@@ -70,7 +75,7 @@ std::string Database::handleCreate(const std::vector<std::string>& tokens)
     }
     tables_[table_name] = Table(headers, types);
 
-    return std::format("Table named {0} was created", table_name);
+    return std::format("Table named {0} was successfully created!", table_name);
 }
 
 std::string Database::handleSelect(const std::vector<std::string> &tokens)
@@ -87,6 +92,11 @@ std::string Database::handleSelect(const std::vector<std::string> &tokens)
 
     std::string table_name = *it_from;
 
+    if(!tables_.contains(table_name))
+    {
+        throw std::invalid_argument(std::format("Table {0} does not exist", table_name));
+    }
+
     if(tokens[1] == "*")
     {
         return Database::prepareResult(tables_[table_name].getColumnsInfo(), tables_[table_name].getRows());
@@ -99,22 +109,59 @@ std::string Database::handleSelect(const std::vector<std::string> &tokens)
 
 }
 
+std::string Database::handleInsert(const std::vector<std::string> &tokens)
+{
+    std::string table_name = tokens[2];
+    if(!tables_.contains(table_name))
+    {
+        throw std::invalid_argument(std::format("Table {0} does not exist", table_name));
+    }
+
+    if(tokens[3] != "(")
+    {
+        std::vector<std::pair<std::string, DataType>> pairs = tables_[table_name].getColumnsInfo();
+        std::vector<std::string> columns;
+        columns.reserve(pairs.size());
+
+        for(const auto& pair : pairs) columns.push_back(pair.first);
+
+        auto it_first = std::ranges::find(tokens, "(");
+        auto it_last = std::find(tokens.crbegin(), tokens.crend(), ")");
+        if(it_first == tokens.cbegin() || it_last == tokens.crend())
+        {
+            throw std::invalid_argument("No brackets detected in command");
+        }
+        std::vector<std::string> values;
+        auto end_it = std::prev(it_last.base());
+        for(auto it = std::next(it_first); it != end_it; ++it)
+        {
+            values.push_back(str_strip(*it));
+        }
+
+        tables_[table_name].addRow(columns, values);
+        return sqlCommand(std::format("SELECT * FROM {0}", table_name));
+    }
+
+    throw std::logic_error("Not yet implemented");
+
+}
+
 std::string Database::prepareResult(const std::vector<std::pair<std::string, DataType>>& columntInfo, const std::vector<Row> &results)
 {
     std::stringstream ss;
     std::vector<DataType> types;
-    std::cout<< "| ";
+    ss << "| ";
     for(const auto& pair : columntInfo)
     {
         types.push_back(pair.second);
-        std::cout << pair.first << "(" << type_to_str(pair.second) << ")" << " | ";
+        ss << pair.first << "(" << type_to_str(pair.second) << ")" << " | ";
     }
-    std::cout << std::endl;
+    ss << std::endl;
 
 
     for(const auto& row : results)
     {
-        std::cout<< "| ";
+        ss << "| ";
         const std::vector<Field>& fields = row.getFields();
         for(int i = 0; i < fields.size(); i++)
         {
@@ -127,7 +174,7 @@ std::string Database::prepareResult(const std::vector<std::pair<std::string, Dat
                     ss << fields[i].getData<std::string>();
                     break;
                 case DataType::Boolean:
-                    ss << fields[i].getData<bool>();
+                    ss << (fields[i].getData<bool>() ? "true" : "false");
                     break;
                 case DataType::Double:
                     ss << fields[i].getData<double>();
