@@ -24,19 +24,16 @@ std::string Database::sqlCommand(const std::string& command)
     }
 
     if(str_to_lower(tokens[0]) == "create" && str_to_lower(tokens[1]) == "table")
-    {
         return handleCreate(tokens);
 
-    }
     if(str_to_lower(tokens[0]) == "select")
-    {
         return handleSelect(tokens);
-    }
 
     if(str_to_lower(tokens[0]) == "insert" && str_to_lower(tokens[1]) == "into")
-    {
         return handleInsert(tokens);
-    }
+
+    if(str_to_lower(tokens[0]) == "update")
+        return handleUpdate(tokens);
 
     throw std::invalid_argument("Invalid command (command type not found)");
 
@@ -120,10 +117,10 @@ std::string Database::handleInsert(const std::vector<std::string> &tokens)
     if(tokens[3] != "(")
     {
         std::vector<std::pair<std::string, DataType>> pairs = tables_[table_name].getColumnsInfo();
-        std::vector<std::string> columns;
-        columns.reserve(pairs.size());
+        std::vector<std::string> headers;
+        headers.reserve(pairs.size());
 
-        for(const auto& pair : pairs) columns.push_back(pair.first);
+        for(const auto& pair : pairs) headers.push_back(pair.first);
 
         auto it_first = std::ranges::find(tokens, "(");
         auto it_last = std::find(tokens.crbegin(), tokens.crend(), ")");
@@ -138,11 +135,48 @@ std::string Database::handleInsert(const std::vector<std::string> &tokens)
             values.push_back(str_strip(*it));
         }
 
-        tables_[table_name].addRow(columns, values);
+        tables_[table_name].addRow(headers, values);
         return sqlCommand(std::format("SELECT * FROM {0}", table_name));
     }
 
     throw std::logic_error("Not yet implemented");
+
+}
+
+std::string Database::handleUpdate(const std::vector<std::string> &tokens)
+{
+    std::string table_name = tokens[1];
+    if(!tables_.contains(table_name))
+    {
+        throw std::invalid_argument(std::format("Table \"{0}\" does not exist", table_name));
+    }
+
+    auto it_set = std::ranges::find_if(tokens,
+    [](const std::string& s)
+    {
+        return str_to_lower(s) == "set";
+    });
+
+    std::vector<std::string> headers;
+    std::vector<std::string> values;
+
+    for(auto it = std::next(it_set); it != tokens.end(); ++it)
+    {
+        std::string header = str_strip(*it);
+        ++it;
+        if(*it != "=")
+        {
+            throw std::invalid_argument("Invalid value update command");
+        }
+        ++it;
+        std::string value = str_strip(*it);
+
+        headers.push_back(header);
+        values.push_back(value);
+    }
+
+    tables_[table_name].updateRows(headers, values);
+    return sqlCommand(std::format("SELECT * FROM {0}", table_name));
 
 }
 

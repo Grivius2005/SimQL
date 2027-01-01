@@ -18,6 +18,7 @@ class Database {
         std::string handleCreate(const std::vector<std::string>& tokens);
         std::string handleSelect(const std::vector<std::string>& tokens);
         std::string handleInsert(const std::vector<std::string>& tokens);
+        std::string handleUpdate(const std::vector<std::string>& tokens);
         static std::string prepareResult(const std::vector<std::pair<std::string, DataType>>& columntInfo, const std::vector<Row>& results);
 };
 
