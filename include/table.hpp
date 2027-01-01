@@ -19,7 +19,7 @@ class Table
         explicit Table(const std::vector<std::string>& headers, const std::vector<DataType>& types) : headers_(headers), types_(types) {};
         std::vector<Row> getRows(const std::vector<std::string>& wheres = {});
         void addRow(const std::vector<std::string>& headers, const std::vector<std::string>& values);
-        void updateRows(const std::vector<std::string>& columns, const std::vector<std::string>& values, const std::vector<std::string>& wheres);
+        void updateRows(const std::vector<std::string>& headers, const std::vector<std::string>& values, const std::vector<std::string>& wheres);
         void deleteRows(const std::vector<std::string>& wheres = {});
         std::vector<std::pair<std::string, DataType>> getColumnsInfo();
         void addColumn(const std::string& header, DataType type);

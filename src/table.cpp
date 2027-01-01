@@ -1,11 +1,10 @@
-
-#include <algorithm>
-#include <stdexcept>
 #include "row.hpp"
 #include "table.hpp"
 
-#include <iostream>
-#include <ostream>
+#include <algorithm>
+#include <stdexcept>
+#include <ranges>
+
 
 
 std::vector<Row> Table::getRows(const std::vector<std::string>& wheres)
@@ -35,16 +34,29 @@ void Table::addRow(const std::vector<std::string>& headers, const std::vector<st
          {
              throw std::invalid_argument("Header not found");
          }
-         int index = static_cast<int>(it - headers_.begin());
+         int index = static_cast<int>(std::distance(headers_.begin(), it));
         row.updateData(index, values[i]);
     }
     rows_.push_back(row);
 
 }
 
-void Table::updateRows(const std::vector<std::string>& columns, const std::vector<std::string>& values, const std::vector<std::string>& wheres)
+void Table::updateRows(const std::vector<std::string>& headers, const std::vector<std::string>& values, const std::vector<std::string>& wheres)
 {
-    throw std::logic_error("Not yet implemented");
+    for(int i = 0; i < headers.size(); i++)
+    {
+        auto it = std::ranges::find(headers_, headers[i]);
+        if(it == headers_.end())
+        {
+            throw std::invalid_argument("Header not found");
+        }
+        int index = static_cast<int>(std::distance(headers_.begin(), it));
+        for(auto& row : rows_)
+        {
+            row.updateData(index, values[i]);
+        }
+
+    }
 }
 
 void Table::deleteRows(const std::vector<std::string>& wheres)
